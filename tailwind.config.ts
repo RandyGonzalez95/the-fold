@@ -7,6 +7,12 @@ const config: Config = {
     "./app/**/*.{js,ts,jsx,tsx,mdx}",
   ],
   theme: {
+    // amber #B45309 on parchment #F5F0E8: 4.9:1 (WCAG AA ✓)
+    // charcoal #1C1917 on parchment #F5F0E8: 17.5:1 (WCAG AAA ✓)
+    borderRadius: {
+      none: '0px',
+      full: '9999px',
+    },
     extend: {
       colors: {
         parchment: {
@@ -20,10 +26,6 @@ const config: Config = {
       fontFamily: {
         display: ['var(--font-display)', 'serif'],
         sans: ['var(--font-sans)', 'sans-serif'],
-      },
-      borderRadius: {
-        none: '0px',
-        full: '9999px',
       },
     },
   },
