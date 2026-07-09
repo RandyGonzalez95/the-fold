@@ -36,3 +36,10 @@
     transform: translateX(-50%);
   }
 }
+
+/* Marquee-specific reduced-motion reset — global animation suppressor leaves it parked at -50%  */
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none !important;
+  }
+}
