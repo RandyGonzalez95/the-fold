@@ -6,7 +6,7 @@ interface HeroProps {
 
 export function Hero({ variantId }: HeroProps) {
   return (
-    <section className="relative h-screen overflow-hidden">
+    <section aria-label="Hero">
       <HeroVideo variantId={variantId} />
     </section>
   )

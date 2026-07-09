@@ -31,9 +31,9 @@ export function HeroVideo({ variantId }: HeroVideoProps) {
   }
 
   return (
-    <div ref={containerRef} className="relative h-screen w-full overflow-hidden">
-      {/* Sticky video layer */}
-      <div className="sticky top-0 h-screen w-full -z-10">
+    <>
+      {/* Fixed video layer — stays in background as subsequent sections scroll over it */}
+      <div className="fixed inset-0 -z-10" aria-hidden="true">
         <video
           ref={videoRef}
           autoPlay
@@ -47,12 +47,11 @@ export function HeroVideo({ variantId }: HeroVideoProps) {
           <source src={HERO_VIDEO.hd} type="video/mp4" media="(min-width: 768px)" />
           <source src={HERO_VIDEO.sd} type="video/mp4" />
         </video>
-        {/* Dark scrim for text legibility */}
-        <div className="absolute inset-0 bg-charcoal/50" aria-hidden="true" />
+        <div className="absolute inset-0 bg-charcoal/50" />
       </div>
 
-      {/* Content overlay */}
-      <div className="absolute inset-0 flex flex-col justify-end pb-16 px-6 md:px-16 max-w-7xl mx-auto">
+      {/* Hero content — occupies first viewport, video visible through it */}
+      <div ref={containerRef} className="relative h-screen flex flex-col justify-end pb-16 px-6 md:px-16 max-w-7xl mx-auto">
         <motion.div style={{ y }}>
           <p className="font-sans text-xs uppercase tracking-widest text-parchment/70 mb-6">
             THE FOLD by Canary MedTech
@@ -72,14 +71,14 @@ export function HeroVideo({ variantId }: HeroVideoProps) {
         </motion.div>
       </div>
 
-      {/* Pause / play toggle */}
+      {/* Pause / play toggle — anchored to bottom-left of viewport */}
       <button
         onClick={togglePlayback}
         aria-label={playing ? 'Pause hero video' : 'Play hero video'}
-        className="absolute bottom-4 left-6 w-10 h-10 flex items-center justify-center bg-charcoal/60 text-parchment font-sans text-base border border-parchment/30 hover:bg-charcoal/80 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber"
+        className="fixed bottom-4 left-6 z-10 w-11 h-11 flex items-center justify-center bg-charcoal/60 text-parchment font-sans text-base border border-parchment/30 hover:bg-charcoal/80 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber"
       >
         {playing ? '⏸' : '▶'}
       </button>
-    </div>
+    </>
   )
 }
