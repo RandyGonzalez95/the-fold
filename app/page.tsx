@@ -1,13 +1,29 @@
+import { getProduct } from '@/lib/shopify'
+import { SHOPIFY_PRODUCT_HANDLE } from '@/lib/constants'
 import { Hero } from '@/components/Hero'
+import { MarqueeStrip } from '@/components/MarqueeStrip'
+import { ProblemSection } from '@/components/ProblemSection'
+import { ProductReveal } from '@/components/ProductReveal'
+import { StatGrid } from '@/components/StatGrid'
+import Testimonials from '@/components/Testimonials'
+import { PurchaseCTA } from '@/components/PurchaseCTA'
+import { Footer } from '@/components/Footer'
 
-// TODO: Replace with real variantId from getProduct() once Shopify env vars are configured.
-// During development without Shopify credentials, we use a placeholder so the page renders.
-const PLACEHOLDER_VARIANT_ID = 'gid://shopify/ProductVariant/placeholder'
+export const revalidate = 60
 
-export default function Home() {
+export default async function Home() {
+  const product = await getProduct(SHOPIFY_PRODUCT_HANDLE)
+
   return (
     <main id="main-content">
-      <Hero variantId={PLACEHOLDER_VARIANT_ID} />
+      <Hero variantId={product.variantId} />
+      <MarqueeStrip />
+      <ProblemSection />
+      <ProductReveal />
+      <StatGrid />
+      <Testimonials />
+      <PurchaseCTA variantId={product.variantId} price={product.price} />
+      <Footer />
     </main>
   )
 }
