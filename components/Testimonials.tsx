@@ -1,16 +1,18 @@
 'use client'
-import { motion } from 'framer-motion'
+import { motion, useReducedMotion } from 'framer-motion'
 
 export function Testimonials() {
+  const prefersReducedMotion = useReducedMotion()
+
   return (
-    <section className="bg-charcoal py-24 md:py-40 px-6 md:px-16">
+    <section className="bg-charcoal py-24 md:py-40 px-6 md:px-16" aria-label="Testimonials and development partners">
       <div className="max-w-4xl mx-auto">
 
         {/* Pull quote with scroll reveal */}
         <motion.figure
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, ease: 'easeOut' }}
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 40 }}
+          whileInView={prefersReducedMotion ? {} : { opacity: 1, y: 0 }}
+          transition={prefersReducedMotion ? { duration: 0 } : { duration: 0.9, ease: 'easeOut' }}
           viewport={{ once: true, margin: '-10%' }}
         >
           <blockquote className="border-l-4 border-amber pl-8">

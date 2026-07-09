@@ -1,7 +1,7 @@
 'use client'
 
 import { useRef, useState } from 'react'
-import { motion, useScroll, useTransform } from 'framer-motion'
+import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion'
 import { HERO_VIDEO } from '@/lib/constants'
 import { AddToCartButton } from '@/components/AddToCartButton'
 
@@ -12,10 +12,13 @@ interface HeroVideoProps {
 export function HeroVideo({ variantId }: HeroVideoProps) {
   const videoRef = useRef<HTMLVideoElement>(null)
   const [playing, setPlaying] = useState(true)
+  const prefersReducedMotion = useReducedMotion()
 
   const { scrollY } = useScroll()
   // Subtle upward parallax: headline moves up 60px over first 600px of scroll
-  const y = useTransform(scrollY, [0, 600], [0, -60])
+  // Disabled when user prefers reduced motion
+  const yRaw = useTransform(scrollY, [0, 600], [0, -60])
+  const y = prefersReducedMotion ? 0 : yRaw
 
   function togglePlayback() {
     const video = videoRef.current

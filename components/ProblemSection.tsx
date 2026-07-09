@@ -1,8 +1,10 @@
 'use client'
 
-import { motion } from 'framer-motion'
+import { motion, useReducedMotion } from 'framer-motion'
 
 export function ProblemSection() {
+  const prefersReducedMotion = useReducedMotion()
+
   return (
     <section className="relative overflow-hidden py-32 md:py-48 bg-parchment">
       {/* Background texture number */}
@@ -16,9 +18,9 @@ export function ProblemSection() {
       {/* Content container */}
       <div className="relative z-10 max-w-3xl mx-auto px-6 md:px-16">
         <motion.div
-          initial={{ opacity: 0, y: 48 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: 'easeOut' }}
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 48 }}
+          whileInView={prefersReducedMotion ? {} : { opacity: 1, y: 0 }}
+          transition={prefersReducedMotion ? { duration: 0 } : { duration: 0.8, ease: 'easeOut' }}
           viewport={{ once: true, margin: '-10%' }}
         >
           <p className="font-sans text-xs uppercase tracking-widest text-taupe mb-6">
