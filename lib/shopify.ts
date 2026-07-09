@@ -1,27 +1,38 @@
 const domain = process.env.NEXT_PUBLIC_SHOPIFY_STORE_DOMAIN
 const token = process.env.NEXT_PUBLIC_SHOPIFY_STOREFRONT_TOKEN
 
-function getEndpoint(): string {
+// Storefront API version — bump here when upgrading
+const SHOPIFY_API_VERSION = '2024-01'
+
+interface RequestConfig {
+  url: string
+  headers: Record<string, string>
+}
+
+function getRequestConfig(): RequestConfig {
   if (!domain || !token) {
     throw new Error(
       'Missing Shopify environment variables: NEXT_PUBLIC_SHOPIFY_STORE_DOMAIN and NEXT_PUBLIC_SHOPIFY_STOREFRONT_TOKEN are required.'
     )
   }
-  return `https://${domain}/api/2024-01/graphql.json`
-}
-
-function getHeaders(): Record<string, string> {
   return {
-    'Content-Type': 'application/json',
-    'X-Shopify-Storefront-Access-Token': token!,
+    url: `https://${domain}/api/${SHOPIFY_API_VERSION}/graphql.json`,
+    headers: {
+      'Content-Type': 'application/json',
+      // Storefront API token is intentionally public (NEXT_PUBLIC_ prefix)
+      'X-Shopify-Storefront-Access-Token': token,
+    },
   }
 }
 
 async function shopifyFetch<T>(query: string, variables?: Record<string, unknown>): Promise<T> {
-  const response = await fetch(getEndpoint(), {
+  const { url, headers } = getRequestConfig()
+
+  const response = await fetch(url, {
     method: 'POST',
-    headers: getHeaders(),
+    headers,
     body: JSON.stringify({ query, variables }),
+    cache: 'no-store',
   })
 
   if (!response.ok) {
@@ -51,7 +62,6 @@ interface GetProductData {
     priceRange: {
       minVariantPrice: {
         amount: string
-        currencyCode: string
       }
     }
     variants: {
@@ -80,7 +90,6 @@ export async function getProduct(handle: string): Promise<{
         priceRange {
           minVariantPrice {
             amount
-            currencyCode
           }
         }
         variants(first: 1) {
@@ -107,8 +116,9 @@ export async function getProduct(handle: string): Promise<{
     throw new Error(`Shopify product "${handle}" has no variants.`)
   }
 
+  // Use Math.floor to truncate (not round) fractional cents
   const rawAmount = parseFloat(product.priceRange.minVariantPrice.amount)
-  const price = `$${rawAmount.toFixed(0)}`
+  const price = `$${Math.floor(rawAmount)}`
 
   return {
     id: product.id,
@@ -127,6 +137,10 @@ interface CreateCartData {
       id: string
       checkoutUrl: string
     } | null
+    userErrors: Array<{
+      field: string[]
+      message: string
+    }>
   }
 }
 
@@ -138,13 +152,21 @@ export async function createCart(): Promise<{ cartId: string; checkoutUrl: strin
           id
           checkoutUrl
         }
+        userErrors {
+          field
+          message
+        }
       }
     }
   `
 
   const data = await shopifyFetch<CreateCartData>(mutation)
 
-  const cart = data.cartCreate?.cart
+  const { userErrors, cart } = data.cartCreate
+
+  if (userErrors && userErrors.length > 0) {
+    throw new Error(`Shopify cartCreate errors: ${userErrors.map((e) => e.message).join(', ')}`)
+  }
 
   if (!cart) {
     throw new Error('Shopify cartCreate returned no cart.')
@@ -191,7 +213,11 @@ export async function addToCart(
 
   const data = await shopifyFetch<AddToCartData>(mutation, { cartId, variantId, quantity })
 
-  const userErrors = data.cartLinesAdd?.userErrors
+  if (!data.cartLinesAdd) {
+    throw new Error('Shopify cartLinesAdd returned no data.')
+  }
+
+  const { userErrors } = data.cartLinesAdd
 
   if (userErrors && userErrors.length > 0) {
     throw new Error(
