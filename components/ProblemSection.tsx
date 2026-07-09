@@ -19,7 +19,7 @@ export function ProblemSection() {
       <div className="relative z-10 max-w-3xl mx-auto px-6 md:px-16">
         <motion.div
           initial={prefersReducedMotion ? false : { opacity: 0, y: 48 }}
-          whileInView={prefersReducedMotion ? {} : { opacity: 1, y: 0 }}
+          whileInView={prefersReducedMotion ? undefined : { opacity: 1, y: 0 }}
           transition={prefersReducedMotion ? { duration: 0 } : { duration: 0.8, ease: 'easeOut' }}
           viewport={{ once: true, margin: '-10%' }}
         >

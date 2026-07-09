@@ -10,7 +10,7 @@ export function ProductReveal() {
     <section className="w-full overflow-hidden bg-parchment-mid" aria-label="Product image">
       <motion.div
         initial={prefersReducedMotion ? false : { scale: 0.97, opacity: 0.8 }}
-        whileInView={prefersReducedMotion ? {} : { scale: 1, opacity: 1 }}
+        whileInView={prefersReducedMotion ? undefined : { scale: 1, opacity: 1 }}
         transition={prefersReducedMotion ? { duration: 0 } : { duration: 1, ease: 'easeOut' }}
         viewport={{ once: true, margin: '-5%' }}
       >

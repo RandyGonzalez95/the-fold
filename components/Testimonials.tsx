@@ -11,7 +11,7 @@ export function Testimonials() {
         {/* Pull quote with scroll reveal */}
         <motion.figure
           initial={prefersReducedMotion ? false : { opacity: 0, y: 40 }}
-          whileInView={prefersReducedMotion ? {} : { opacity: 1, y: 0 }}
+          whileInView={prefersReducedMotion ? undefined : { opacity: 1, y: 0 }}
           transition={prefersReducedMotion ? { duration: 0 } : { duration: 0.9, ease: 'easeOut' }}
           viewport={{ once: true, margin: '-10%' }}
         >

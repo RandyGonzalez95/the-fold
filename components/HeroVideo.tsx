@@ -76,7 +76,7 @@ export function HeroVideo({ variantId }: HeroVideoProps) {
       <button
         onClick={togglePlayback}
         aria-label={playing ? 'Pause hero video' : 'Play hero video'}
-        className="fixed bottom-4 left-6 z-10 w-11 h-11 flex items-center justify-center bg-charcoal/60 text-parchment font-sans text-base border border-parchment/30 hover:bg-charcoal/80 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber"
+        className="fixed bottom-4 left-6 z-10 w-11 h-11 flex items-center justify-center bg-charcoal/60 text-parchment font-sans text-base border border-parchment/30 hover:bg-charcoal/80 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber focus-visible:ring-offset-2 focus-visible:ring-offset-charcoal"
       >
         {playing ? '⏸' : '▶'}
       </button>
