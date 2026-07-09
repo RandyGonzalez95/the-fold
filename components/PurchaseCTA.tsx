@@ -10,7 +10,7 @@ interface PurchaseCTAProps {
 
 export function PurchaseCTA({ variantId, price }: PurchaseCTAProps) {
   return (
-    <section className="bg-parchment py-32 md:py-48 px-6 border-t border-charcoal/10">
+    <section className="bg-parchment py-32 md:py-48 px-6 border-t border-charcoal/10 text-center">
       <motion.div
         initial={{ opacity: 0, y: 32 }}
         whileInView={{ opacity: 1, y: 0 }}
