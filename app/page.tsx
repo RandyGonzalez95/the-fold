@@ -5,7 +5,7 @@ import { MarqueeStrip } from '@/components/MarqueeStrip'
 import { ProblemSection } from '@/components/ProblemSection'
 import { ProductReveal } from '@/components/ProductReveal'
 import { StatGrid } from '@/components/StatGrid'
-import Testimonials from '@/components/Testimonials'
+import { Testimonials } from '@/components/Testimonials'
 import { PurchaseCTA } from '@/components/PurchaseCTA'
 import { Footer } from '@/components/Footer'
 

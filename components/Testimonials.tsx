@@ -1,7 +1,7 @@
 'use client'
 import { motion } from 'framer-motion'
 
-export default function Testimonials() {
+export function Testimonials() {
   return (
     <section className="bg-charcoal py-24 md:py-40 px-6 md:px-16">
       <div className="max-w-4xl mx-auto">
