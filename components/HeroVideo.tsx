@@ -12,7 +12,6 @@ interface HeroVideoProps {
 export function HeroVideo({ variantId }: HeroVideoProps) {
   const videoRef = useRef<HTMLVideoElement>(null)
   const [playing, setPlaying] = useState(true)
-  const containerRef = useRef<HTMLDivElement>(null)
 
   const { scrollY } = useScroll()
   // Subtle upward parallax: headline moves up 60px over first 600px of scroll
@@ -32,7 +31,7 @@ export function HeroVideo({ variantId }: HeroVideoProps) {
 
   return (
     <>
-      {/* Fixed video layer — stays in background as subsequent sections scroll over it */}
+      {/* Fixed video layer — decorative background, stays in viewport as sections scroll over it */}
       <div className="fixed inset-0 -z-10" aria-hidden="true">
         <video
           ref={videoRef}
@@ -41,7 +40,6 @@ export function HeroVideo({ variantId }: HeroVideoProps) {
           loop
           playsInline
           poster={HERO_VIDEO.poster}
-          aria-label="Person in a wheelchair using The Fold scale at home"
           className="absolute inset-0 w-full h-full object-cover"
         >
           <source src={HERO_VIDEO.hd} type="video/mp4" media="(min-width: 768px)" />
@@ -51,7 +49,7 @@ export function HeroVideo({ variantId }: HeroVideoProps) {
       </div>
 
       {/* Hero content — occupies first viewport, video visible through it */}
-      <div ref={containerRef} className="relative h-screen flex flex-col justify-end pb-16 px-6 md:px-16 max-w-7xl mx-auto">
+      <div className="relative h-screen flex flex-col justify-end pb-16 px-6 md:px-16 max-w-7xl mx-auto">
         <motion.div style={{ y }}>
           <p className="font-sans text-xs uppercase tracking-widest text-parchment/70 mb-6">
             THE FOLD by Canary MedTech

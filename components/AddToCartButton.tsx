@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { twMerge } from 'tailwind-merge'
 import { createCart, addToCart } from '@/lib/shopify'
 
 interface AddToCartButtonProps {
@@ -37,17 +38,17 @@ export function AddToCartButton({
         onClick={handleAddToCart}
         disabled={loading}
         aria-disabled={loading}
-        className={`
-          min-h-[52px] min-w-[200px] px-8 py-3
-          bg-charcoal text-parchment
-          font-sans font-medium text-sm tracking-widest uppercase
-          border-2 border-charcoal
-          transition-colors duration-200
-          hover:bg-amber hover:border-amber
-          focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber focus-visible:ring-offset-2 focus-visible:ring-offset-parchment
-          disabled:opacity-50 disabled:cursor-not-allowed
-          ${className}
-        `}
+        className={twMerge(
+          'min-h-[52px] min-w-[200px] px-8 py-3',
+          'bg-charcoal text-parchment',
+          'font-sans font-medium text-sm tracking-widest uppercase',
+          'border-2 border-charcoal',
+          'transition-colors duration-200',
+          'hover:bg-amber hover:border-amber hover:text-parchment',
+          'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber focus-visible:ring-offset-2 focus-visible:ring-offset-parchment',
+          'disabled:opacity-50 disabled:cursor-not-allowed',
+          className,
+        )}
       >
         {loading ? 'Loading…' : label}
       </button>
