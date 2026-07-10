@@ -11,8 +11,13 @@ import { Footer } from '@/components/Footer'
 
 export const revalidate = 60
 
+const DEV_PRODUCT = { variantId: 'dev', price: '$889' }
+
 export default async function Home() {
-  const product = await getProduct(SHOPIFY_PRODUCT_HANDLE)
+  const product = await getProduct(SHOPIFY_PRODUCT_HANDLE).catch(() => {
+    if (process.env.NODE_ENV !== 'development') throw new Error('Shopify unavailable')
+    return DEV_PRODUCT
+  })
 
   return (
     <main id="main-content">
